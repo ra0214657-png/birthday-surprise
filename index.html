@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Koky ♥</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+:root{--pink:#f7b8c9;--deep:#8d294b;--ink:#542238;--cream:#fff8f7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'Cairo',sans-serif;background:radial-gradient(circle at 15% 15%,#ffe2e9 0,transparent 32%),radial-gradient(circle at 85% 80%,#f6d7e1 0,transparent 30%),linear-gradient(135deg,#fff8f7,#fce8ed);overflow-x:hidden}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:28px 16px;position:relative;z-index:1}
+.screen.active{display:flex}
+.panel{width:min(680px,100%);background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:30px;padding:clamp(25px,5vw,48px);text-align:center;box-shadow:0 18px 60px #8d294b18;backdrop-filter:blur(9px)}
+.eyebrow{font-size:13px;letter-spacing:2px;color:#b66b83;font-family:Georgia,serif}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.45;margin:12px 0;color:var(--deep)}
+p{line-height:2}
+button{font:700 17px 'Cairo',sans-serif;border:0;border-radius:999px;padding:13px 34px;background:linear-gradient(135deg,#b94e70,#842443);color:white;cursor:pointer;box-shadow:0 8px 22px #8d294b35;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 26px #8d294b42}
+button:active{transform:scale(.98)}
+input{font:600 16px 'Cairo',sans-serif;width:min(330px,100%);padding:14px 18px;border-radius:15px;border:1px solid #e8b7c6;background:#fffafa;color:var(--ink);outline:none;text-align:center;margin:12px 0}
+input:focus{border-color:#a83d60;box-shadow:0 0 0 3px #e9b5c655}
+.error{color:#a52e50;min-height:28px;font-size:14px}
+.date{font-family:Georgia,serif;direction:ltr;font-size:clamp(27px,6vw,42px);font-weight:bold;color:#a33b5e;margin:10px}
+.gift-wrap{margin:24px auto 8px;width:160px;height:150px;display:grid;place-items:center}
+.gift{font-size:105px;filter:drop-shadow(0 12px 8px #8d294b22);animation:bob 2s ease-in-out infinite;cursor:pointer;user-select:none;transition:.35s}
+.gift:hover{transform:scale(1.1) rotate(-5deg)}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.letter{text-align:right;background:#fffdfd;border:1px solid #f2d6df;border-radius:20px;padding:clamp(18px,4vw,32px);margin-top:22px;white-space:pre-line;font-size:clamp(15px,2.5vw,17px);line-height:2.15}
+.signature{font-family:Georgia,serif;direction:ltr;text-align:center;color:#a33b5e;font-weight:bold;margin-top:25px;font-size:20px}
+.heart{position:fixed;top:-25px;color:#d95b7d;opacity:.48;pointer-events:none;z-index:0;animation:fall linear forwards;text-shadow:0 2px 5px #a33b5e20}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.small{color:#a66b7e;font-size:13px}
+</style>
+</head>
+<body>
+<section class="screen active" id="welcome">
+ <div class="panel">
+  <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+  <h1>النهارده عيد ميلاد مين؟ 🫣</h1>
+  <p>سؤال سهل أهو… فكر كويس 👀</p>
+  <button onclick="show('password')">أنا 🙋‍♂️</button>
+  <p class="small">في مفاجأة مستنياك ♥</p>
+ </div>
+</section>
+<section class="screen" id="password">
+ <div class="panel">
+  <div class="eyebrow">ONE MORE LITTLE STEP</div>
+  <h1>طب كلمة السر إيه؟ 🔐</h1>
+  <p>مش أي حد يشوف المفاجأة دي…</p>
+  <input id="pass" type="password" placeholder="اكتب كلمة السر هنا" autocomplete="off">
+  <div class="error" id="error"></div>
+  <button onclick="checkPassword()">افتح المفاجأة ♥</button>
+ </div>
+</section>
+<section class="screen" id="giftScreen">
+ <div class="panel">
+  <div class="eyebrow">MADE WITH LOVE</div>
+  <h1>في هدية صغيرة ليك 🎁</h1>
+  <p>اضغط على الصندوق عشان تفتحها…</p>
+  <div class="gift-wrap"><div class="gift" role="button" tabindex="0" aria-label="افتح الهدية" onclick="show('letterScreen')" onkeydown="if(event.key==='Enter'||event.key===' ')show('letterScreen')">🎁</div></div>
+  <p class="small">اضغط هنا يا كتكوت 👀</p>
+ </div>
+</section>
+<section class="screen" id="letterScreen">
+ <div class="panel">
+  <div class="eyebrow">HAPPY BIRTHDAY, KOKY</div>
+  <div class="date">1/1/2007</div>
+  <h1>عيد ميلاد أشطر كتكوت في الدنيا 🥳</h1>
+  <p>احم احم خلينا ف الجد شوية 👀</p>
+  <div class="letter">النهاردة و لأول مرة بحتفل ب عيد ميلاد اكتر شخص شوفت فيه حنية عمري م شفتها ف حد الشخص اللي حسيت فعلا اني مرتاحة معاه و أنه فعلا هيقدر يصوني ف غيابي قبل وجودي و مطمنة لو سيباك وسط 1000000 بنت عمر ن عينك هتيجي عليهم عشان في وحدة ف حياتك بتحبها بجد و خايف انك تخونها أو تخسرها الشخص اللي حسيت فعلا معاه اني مطمنة و بجيلك ف عز زعلي الاقيك بتراضيني و يمكن دي اكتر حاجة حنينة ع قلبي انت شخص حلو اوي تتحل بسرعه و اكتر حاجة بحبها فيك انك طموح و شاطر بجد و اه ياعم مش فاكرة لما قلتلي اوعي حلاوة الكلام تنسيكي أنه كلام اه مش بقالنا كتير عارفين بعض يعني يمكن حاليا بقالنا شهر مع بعض و احن شهر عدا عليا و انت الشخص اللي فعلا تستاهل اني احاول عشانك و استني العمر كله و خليك فاكر زي م قلتلك قبل كدة مش عايزة اسمع كلمه انا خايف اظلمك يعني بجد تظلم مين ي كوكو انت قلبك حنين اوي و عمر م كان اسمها ظلم أن بنت تستني حبيبها العمر كله لو هي فعلا بتحبه و قلتلك قبل كدة انا معاك و جمبك إن مكنتش اقف جمبك ف كل الاوقات مين اللي يقف جمبك انا بتمني من ربنا أنه يجعلك من نصيبي لاني حسيت من غيرك هتوه بجد و عشان مش اطول عليك ف الكلام يارب تبقي سنه سعيدة عليك ي كتكوتي و تحقق كل اللي نفسك فيه و ربنا يكرمك و يقف جمبك بإذن الله و ربنا يكرمك السنادي و تجيب الامتياز ب إذن الله ♥️</div>
+  <div class="signature">Happy birthday 🎂 ya A7la koky fe Eldonya😍🥳🥳🥳🎉🎊</div>
+ </div>
+</section>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function checkPassword(){const value=document.getElementById('pass').value.trim();if(value==='روح نام يا كريم 😂'){show('giftScreen')}else{document.getElementById('error').textContent='لأ لأ… دي مش كلمة السر 😂 جرب تاني';document.getElementById('pass').focus()}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')checkPassword()});
+function heart(){const h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'vw';h.style.fontSize=(12+Math.random()*15)+'px';h.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),14500)}
+setInterval(heart,520);
+</script>
+</body>
+</html>
